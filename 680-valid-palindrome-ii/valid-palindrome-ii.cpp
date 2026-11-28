@@ -1,11 +1,14 @@
 class Solution {
-    bool fun(int left, int right, string s){
-        while(left<right){
-            if(s[left]!=s[right]){
+    bool isPlaindrome(const string& str){
+        // function of the plaindrome
+        int l = 0;
+        int r = str.size()-1;
+        while(l<r){
+            if(str[l]!=str[r]){
                 return false;
             }
-            left++;
-            right--;
+            l++;
+            r--;
         }
         return true;
     }
@@ -16,11 +19,13 @@ public:
         while(left<right){
             if(s[left]!=s[right]){
                 //1st left remove
-                bool pos1 = fun(left+1, right,s);
+                string s1 = s;
+                s1.erase(left, 1);
                 //2nd right remove
-                bool pos2 = fun(left, right-1,s);
+                string s2 = s;
+                s2.erase(right, 1);
 
-                return (pos1 || pos2);
+                return (isPlaindrome(s1) || isPlaindrome(s2));
             }
             left++;
             right--;
